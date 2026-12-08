@@ -1,0 +1,595 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الخطة العلاجية للفاقد التعليمي</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(135deg,#352080,#126c9b,#16a99a);
+min-height:100vh;
+color:#19234a
+}
+body:before{
+content:'√x ∑ π f(x) x² ∞ √ y = x ∆';
+position:fixed;
+inset:0;
+font-size:85px;
+line-height:2.4;
+letter-spacing:35px;
+color:#ffffff16;
+pointer-events:none;
+overflow:hidden
+}
+main{
+position:relative;
+max-width:760px;
+margin:auto;
+padding:24px 15px
+}
+header{
+text-align:center;
+color:white;
+padding:20px 0
+}
+header h1{
+font-size:clamp(24px,5vw,38px);
+margin:12px 0
+}
+header p{line-height:1.8;margin:5px}
+section{
+background:#fff;
+border-radius:25px;
+padding:25px;
+box-shadow:0 16px 45px #17204b55
+}
+h2{color:#6338b6}
+input,button{
+font:inherit;
+border-radius:13px;
+padding:15px;
+width:100%;
+margin:7px 0
+}
+input{border:2px solid #b8b8df}
+button{
+border:0;
+background:linear-gradient(100deg,#7143d6,#126eaa);
+color:white;
+font-weight:bold;
+cursor:pointer
+}
+button:disabled{opacity:.65;cursor:default}
+.option{
+background:#f1efff;
+color:#29234c;
+border:2px solid #ded8ff;
+text-align:center
+}
+.good{
+background:#d4f8e5!important;
+color:#12603c!important;
+border-color:#24a66d!important
+}
+.bad{
+background:#ffe0e8!important;
+color:#a01d48!important;
+border-color:#e65b83!important
+}
+.track{
+height:12px;
+background:#e9e4fa;
+border-radius:20px;
+overflow:hidden
+}
+.bar{
+height:100%;
+background:linear-gradient(90deg,#ffbd45,#ed64a8,#24bca9);
+transition:width .3s
+}
+.feedback{
+padding:16px;
+background:#f3f5ff;
+border-radius:15px;
+line-height:1.9;
+margin:12px 0
+}
+footer{
+text-align:center;
+color:white;
+padding:20px;
+line-height:1.8
+}
+.cert{
+position:relative;
+overflow:hidden;
+text-align:center;
+border:7px double #7750c7;
+background:linear-gradient(145deg,#fff7df,#fff,#e5faff);
+padding:28px 12px;
+border-radius:12px;
+color:#32205d
+}
+.cert h2{font-size:34px;margin:10px}
+.cert h3{
+font-size:27px;
+color:#087e87;
+overflow-wrap:anywhere
+}
+.symbols{
+color:#a14ec3;
+font-size:25px;
+letter-spacing:10px
+}
+.score{
+font-size:36px;
+color:#087e87;
+font-weight:bold
+}
+.review{
+border-bottom:1px solid #ddd;
+padding:12px 0;
+line-height:1.8
+}
+[hidden]{display:none!important}
+
+.medal{
+position:relative;
+isolation:isolate;
+display:grid;
+place-items:center;
+width:190px;
+height:190px;
+margin:14px auto 22px;
+flex-shrink:0;
+background:conic-gradient(
+#f5b92f,#fff0a0,#d99016,#fff2a6,#f5b92f
+);
+border:5px solid #e6a526;
+border-radius:50%;
+box-shadow:0 5px 14px #b67b3440
+}
+.medal:before,.medal:after{
+content:'';
+position:absolute;
+z-index:-1;
+bottom:-18px;
+width:48px;
+height:64px;
+background:#9251ce;
+clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)
+}
+.medal:before{
+left:35px;
+transform:rotate(22deg)
+}
+.medal:after{
+right:35px;
+transform:rotate(-22deg);
+background:#159eaa
+}
+.medal-inner{
+width:100%;
+height:100%;
+border:5px double #fff6ce;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:radial-gradient(#fff8d7,#ffdb72);
+color:#633b83;
+gap:3px
+}
+.medal-star{
+font-size:32px;
+color:#b77a0c;
+line-height:1
+}
+.medal-inner b{font-size:23px}
+.medal-inner strong{font-size:27px}
+.medal-math{font-size:18px;color:#087e87}
+
+@page{
+size:A4 landscape;
+margin:12mm
+}
+@media print{
+body{background:white}
+body:before,header,footer,.no-print{
+display:none!important
+}
+main{max-width:none;padding:0;margin:0}
+section{padding:0;box-shadow:none}
+body.printing section:not(#result){
+display:none!important
+}
+.cert{
+height:180mm;
+min-height:0;
+display:flex;
+flex-direction:column;
+justify-content:space-evenly;
+padding:3mm 8mm;
+break-inside:avoid;
+print-color-adjust:exact;
+-webkit-print-color-adjust:exact
+}
+.cert p{margin:1mm 0;font-size:12pt}
+.cert h2{font-size:23pt;margin:1mm}
+.cert h3{font-size:20pt;margin:1mm}
+.cert .symbols{font-size:16pt;line-height:1}
+.cert .score{font-size:24pt;line-height:1.1}
+.medal{
+width:43mm;
+height:43mm;
+margin:1mm auto 4mm
+}
+.medal-inner b{font-size:17pt}
+.medal-inner strong{font-size:19pt}
+.medal-star{font-size:22pt}
+.medal-math{font-size:12pt}
+.medal:before,.medal:after{
+height:13mm;
+bottom:-4mm;
+width:10mm
+}
+}
+</style>
+</head>
+
+<body>
+<main>
+<header>
+<div style="font-size:38px">📐 ∑ √</div>
+<p>متوسطة وثانوية الطمحة • الرياضيات</p>
+<h1>الخطة العلاجية للفاقد التعليمي</h1>
+<p>
+الفصل (4) • العلاقات والدوال العكسية والجذرية
+<br>
+الصف الثاني الثانوي | المعلمة صفيه الفيفي
+</p>
+</header>
+
+<section id="welcome">
+<h2>أهلاً بكِ يا نجمة الرياضيات ✨</h2>
+<p>
+عشر خطوات نحو الإتقان!
+اختاري الإجابة الصحيحة وتعلمي من كل محاولة.
+درجة الاجتياز ٨ من ١٠.
+</p>
+<form id="startForm">
+<label for="student">اسم الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتبي اسمكِ هنا" autocomplete="off">
+<button type="submit">
+ابدئي رحلة التميز ←
+</button>
+</form>
+</section>
+
+<section id="quiz" hidden>
+<div id="status"></div>
+<div class="track">
+<div class="bar" id="bar"></div>
+</div>
+<h2 id="question"></h2>
+<div id="options"></div>
+<div id="feedback" class="feedback"
+hidden aria-live="polite"></div>
+<button id="next" hidden>
+السؤال التالي ←
+</button>
+</section>
+
+<section id="result" hidden>
+<div class="no-print">
+<h2 id="resultTitle"></h2>
+<p id="summary"></p>
+</div>
+
+<div id="certificate" class="cert" hidden>
+<div class="symbols">∑ √ π ∞ ∆</div>
+<p>متوسطة وثانوية الطمحة</p>
+<h2>شهادة اجتياز</h2>
+<p>تُمنح للطالبة المتميزة</p>
+<h3 id="certName"></h3>
+
+<div class="medal"
+aria-label="وسام اجتياز الفصل (4)">
+<div class="medal-inner">
+<span class="medal-star">★</span>
+<b>وسام اجتياز</b>
+<strong>الفصل (4)</strong>
+<span class="medal-math">
+√ &nbsp; ∑ &nbsp; π
+</span>
+</div>
+</div>
+
+<p>لاجتيازها بنجاح برنامج</p>
+<strong>الخطة العلاجية للفاقد التعليمي</strong>
+<p>الفصل (4): العلاقات والدوال العكسية والجذرية</p>
+<p>الرياضيات • الصف الثاني الثانوي</p>
+<div class="score" id="certScore"></div>
+<p>مع تمنياتنا لكِ بدوام التفوق والتميز</p>
+<p>معلمة المادة / صفيه الفيفي</p>
+<div class="symbols">✦ ∫ √ x² ✦</div>
+</div>
+
+<div class="no-print">
+<button id="print" hidden>
+🖨 طباعة الشهادة / حفظ PDF
+</button>
+<h2>مراجعة الإجابات</h2>
+<div id="review"></div>
+<button id="retry">إعادة الاختبار</button>
+</div>
+</section>
+
+<footer>
+إعداد المعلمة / صفيه الفيفي
+<br>
+متوسطة وثانوية الطمحة
+</footer>
+</main>
+
+<script>
+const Q=[
+
+[
+'إذا كانت f(x)=2x+3 و g(x)=x−1، فما (f+g)(x)؟',
+['3x+2','x+4','2x+2','3x+4'],
+0,
+'نجمع الحدود المتشابهة: 2x+x=3x و 3−1=2.'
+],
+
+[
+'إذا كانت f(x)=x² و g(x)=x+2، فما (f∘g)(3)؟',
+['11','25','9','15'],
+1,
+'نحسب g(3)=5 أولاً، ثم f(5)=25.'
+],
+
+[
+'ما الدالة العكسية للدالة f(x)=3x−6؟',
+['3x+6','(x−6)/3','(x+6)/3','x/3−6'],
+2,
+'نكتب y=3x−6، ثم نبدل x و y ونحل لإيجاد y=(x+6)/3.'
+],
+
+[
+'أي العلاقات الآتية تمثل دالة واحد لواحد؟',
+[
+'{(1,2),(2,2)}',
+'{(1,3),(1,4)}',
+'{(2,5),(3,5)}',
+'{(1,2),(2,4),(3,6)}'
+],
+3,
+'الدالة واحد لواحد تربط كل مدخل بمخرج مختلف، ولا تتكرر المدخلات أو المخرجات في هذه الأزواج.'
+],
+
+[
+'ما مجال الدالة f(x)=√(x−4)؟',
+['x ≥ 4','x ≤ 4','x ≥ 0','جميع الأعداد الحقيقية'],
+0,
+'ما تحت الجذر التربيعي يجب أن يكون غير سالب: x−4 ≥ 0.'
+],
+
+[
+'ما مدى الدالة f(x)=√x+2؟',
+['y ≥ 0','y ≥ 2','y ≤ 2','y ≥ −2'],
+1,
+'الجذر التربيعي غير سالب، وإضافة 2 تجعل أصغر قيمة للمخرج تساوي 2.'
+],
+
+[
+'بسطي √72.',
+['8√2','12√2','6√2','36√2'],
+2,
+'نحلل 72 إلى 36×2، ثم نخرج الجذر التربيعي للعدد 36 وهو 6.'
+],
+
+[
+'ما قيمة 27^(2/3)؟',
+['3','6','18','9'],
+3,
+'الجذر التكعيبي للعدد 27 هو 3، ثم نربع الناتج فنحصل على 9.'
+],
+
+[
+'حلي المعادلة √(x+1)=4.',
+['15','17','3','7'],
+0,
+'نربع الطرفين: x+1=16، إذن x=15. وبالتعويض √16=4.'
+],
+
+[
+'حلي المعادلة √(x+2)=x.',
+['−1 فقط','2 فقط','−1 و 2','لا يوجد حل'],
+1,
+'بالتربيع: x²−x−2=0، فنحصل على 2 و −1. نرفض −1 لأن الجذر التربيعي لا يساوي عدداً سالباً.'
+]
+
+];
+
+const $=id=>document.getElementById(id);
+
+let i=0;
+let answers=[];
+let name='';
+let locked=false;
+
+function show(id){
+['welcome','quiz','result'].forEach(x=>{
+$(x).hidden=x!==id;
+});
+}
+
+function sound(ok){
+try{
+const A=window.AudioContext||
+window.webkitAudioContext;
+if(!A)return;
+const a=new A();
+const o=a.createOscillator();
+const g=a.createGain();
+o.connect(g);
+g.connect(a.destination);
+o.frequency.value=ok?740:240;
+g.gain.setValueAtTime(.07,a.currentTime);
+g.gain.exponentialRampToValueAtTime(
+.001,a.currentTime+.23
+);
+o.start();
+o.stop(a.currentTime+.25);
+o.onended=()=>a.close();
+}catch(e){}
+}
+
+$('startForm').addEventListener('submit',e=>{
+e.preventDefault();
+name=$('student').value.trim();
+
+if(!name){
+$('student').focus();
+return;
+}
+
+i=0;
+answers=[];
+show('quiz');
+render();
+});
+
+function render(){
+locked=false;
+const q=Q[i];
+
+$('status').textContent=
+`السؤال ${i+1} من ${Q.length} • الدرجة الحالية ${answers.filter((v,j)=>v===Q[j][2]).length}`;
+
+$('bar').style.width=(i+1)*10+'%';
+$('question').textContent=q[0];
+$('options').replaceChildren();
+$('feedback').hidden=true;
+$('next').hidden=true;
+
+q[1].forEach((v,j)=>{
+let b=document.createElement('button');
+b.className='option';
+b.textContent=v;
+b.dir='auto';
+b.onclick=()=>choose(j);
+$('options').append(b);
+});
+}
+
+function choose(j){
+if(locked)return;
+locked=true;
+
+const q=Q[i];
+const ok=j===q[2];
+answers.push(j);
+
+[...$('options').children].forEach((b,k)=>{
+b.disabled=true;
+if(k===q[2]){
+b.classList.add('good');
+}else if(k===j){
+b.classList.add('bad');
+}
+});
+
+$('feedback').textContent=
+(ok?'أحسنتِ! إجابة صحيحة 🌟':
+'فرصة رائعة للتعلم 💡 الإجابة الصحيحة: '
++q[1][q[2]]+' — ')+q[3];
+
+$('feedback').hidden=false;
+
+$('next').textContent=
+i===Q.length-1?
+'عرض النتيجة':'السؤال التالي ←';
+
+$('next').hidden=false;
+sound(ok);
+}
+
+$('next').onclick=()=>{
+if(!locked)return;
+i++;
+if(i<Q.length){
+render();
+}else{
+finish();
+}
+};
+
+function finish(){
+show('result');
+
+const n=answers.filter(
+(v,j)=>v===Q[j][2]
+).length;
+
+const pass=n>=8;
+
+$('resultTitle').textContent=
+pass?
+'مبارك يا نجمة الرياضيات! 🎉':
+'واصلي المحاولة، أنتِ قادرة على الإتقان';
+
+$('summary').textContent=
+`${name} — درجتكِ ${n} من 10 (${n*10}%)`;
+
+$('certificate').hidden=!pass;
+$('print').hidden=!pass;
+$('certName').textContent=name;
+
+$('certScore').textContent=
+`${n} / 10 — ${n*10}%`;
+
+$('review').replaceChildren();
+
+Q.forEach((q,j)=>{
+const d=document.createElement('div');
+d.className='review';
+
+d.textContent=
+`${j+1}. ${q[0]} — ${
+answers[j]===q[2]?
+'✓ صحيحة':
+'✗ إجابتكِ: '+q[1][answers[j]]+
+' | الصحيحة: '+q[1][q[2]]
+} — ${q[3]}`;
+
+$('review').append(d);
+});
+}
+
+$('retry').onclick=()=>{
+i=0;
+answers=[];
+show('welcome');
+};
+
+$('print').onclick=()=>{
+if(!$('certificate').hidden){
+document.body.classList.add('printing');
+window.print();
+}
+};
+
+window.addEventListener('afterprint',()=>{
+document.body.classList.remove('printing');
+});
+</script>
+</body>
+</html>
